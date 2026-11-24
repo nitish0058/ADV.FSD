@@ -1,0 +1,503 @@
+Microsoft Windows [Version 10.0.26300.9818]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\n5571>mongosh
+Current Mongosh Log ID: 6b03b1cf5a9fbc34267f345b
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.12.0
+Using MongoDB:          9.0.2
+Using Mongosh:          2.12.0
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-11-05T16:49:13.379+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> show dbs
+admin    40.00 KiB
+college  80.00 KiB
+config   72.00 KiB
+local    80.00 KiB
+test> use students
+switched to db students
+students> show collections
+
+students>
+
+students> use college
+switched to db college
+college> show collections
+students
+Students
+college> db.students.find()
+[
+  {
+    _id: 1,
+    name: 'Nitish yadav',
+    age: 20,
+    branch: 'ECE',
+    marks: 80,
+    skills: [ 'html', 'css' ],
+    address: { city: 'Ghaziabad', pincode: 201009 }
+  },
+  {
+    _id: 2,
+    name: 'Hrittik Raushan',
+    age: 22,
+    branch: 'ECE',
+    marks: 82,
+    skills: [ 'html', 'java' ],
+    address: { city: 'Gaziabad', pincode: 201009 }
+  },
+  {
+    _id: 3,
+    name: 'Priya Singh',
+    age: 24,
+    branch: 'IT',
+    marks: 84,
+    skills: [ 'html', 'css', 'java' ],
+    address: { city: 'Delhi', pincode: 201900 }
+  },
+  {
+    _id: 4,
+    name: 'Gola',
+    age: 24,
+    branch: 'CSE',
+    marks: 90,
+    skills: [ 'html', 'css', 'node.js' ],
+    address: { city: 'Mumbai', pincode: 100945 }
+  }
+]
+college> db.students.find().sort({_id:1})
+[
+  {
+    _id: 1,
+    name: 'Nitish yadav',
+    age: 20,
+    branch: 'ECE',
+    marks: 80,
+    skills: [ 'html', 'css' ],
+    address: { city: 'Ghaziabad', pincode: 201009 }
+  },
+  {
+    _id: 2,
+    name: 'Hrittik Raushan',
+    age: 22,
+    branch: 'ECE',
+    marks: 82,
+    skills: [ 'html', 'java' ],
+    address: { city: 'Gaziabad', pincode: 201009 }
+  },
+  {
+    _id: 3,
+    name: 'Priya Singh',
+    age: 24,
+    branch: 'IT',
+    marks: 84,
+    skills: [ 'html', 'css', 'java' ],
+    address: { city: 'Delhi', pincode: 201900 }
+  },
+  {
+    _id: 4,
+    name: 'Gola',
+    age: 24,
+    branch: 'CSE',
+    marks: 90,
+    skills: [ 'html', 'css', 'node.js' ],
+    address: { city: 'Mumbai', pincode: 100945 }
+  }
+]
+college> db.students.find().sort({_id:-1})
+[
+  {
+    _id: 4,
+    name: 'Gola',
+    age: 24,
+    branch: 'CSE',
+    marks: 90,
+    skills: [ 'html', 'css', 'node.js' ],
+    address: { city: 'Mumbai', pincode: 100945 }
+  },
+  {
+    _id: 3,
+    name: 'Priya Singh',
+    age: 24,
+    branch: 'IT',
+    marks: 84,
+    skills: [ 'html', 'css', 'java' ],
+    address: { city: 'Delhi', pincode: 201900 }
+  },
+  {
+    _id: 2,
+    name: 'Hrittik Raushan',
+    age: 22,
+    branch: 'ECE',
+    marks: 82,
+    skills: [ 'html', 'java' ],
+    address: { city: 'Gaziabad', pincode: 201009 }
+  },
+  {
+    _id: 1,
+    name: 'Nitish yadav',
+    age: 20,
+    branch: 'ECE',
+    marks: 80,
+    skills: [ 'html', 'css' ],
+    address: { city: 'Ghaziabad', pincode: 201009 }
+  }
+]
+college> use vms_db
+switched to db vms_db
+vms_db> db.createCollection("vehicles")
+{ ok: 1 }
+vms_db> db.vehicles.insertOne([{_id:V001,regNo:DL01AB1234,make:"Maruti",model:"Swift",type:"Car",fuelType:"Petrol",year:2021,mileage:32000,status:"Available}])
+Uncaught:
+SyntaxError: Unterminated string constant. (1:138)
+
+> 1 | db.vehicles.insertOne([{_id:V001,regNo:DL01AB1234,make:"Maruti",model:"Swift",type:"Car",fuelType:"Petrol",year:2021,mileage:32000,status:"Available}])
+    |                                                                                                                                           ^
+  2 |
+
+vms_db> db.vehicles.insertOne([{_id:V001,regNo:DL01AB1234,make:"Maruti",model:"Swift",type:"Car",fuelType:"Petrol",year:2021,mileage:32000,status:"Available"}])
+ReferenceError: V001 is not defined
+vms_db> db.vehicles.insertOne([{_id:"V001",regNo:DL01AB1234,make:"Maruti",model:"Swift",type:"Car",fuelType:"Petrol",year:2021,mileage:32000,status:"Available"}])
+ReferenceError: DL01AB1234 is not defined
+vms_db> db.vehicles.insertOne([{_id:"V001",regNo:"DL01AB1234",make:"Maruti",model:"Swift",type:"Car",fuelType:"Petrol",year:2021,mileage:32000,status:"Available"}])
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b03b8435a9fbc34267f345c')
+}
+vms_db> db.vehicles.insertMany([{_id:"V002",regNo:"UP14CD5678",make:"Honda",model:"Activa",type:"Bike",fuelType:"Petrol",year:2019,mileage:41000,status:"Renvms_db> db.vehicles.insertMany([{_id:"V002",regNo:"UP14CD5678",make:"Honda",model:"Activa",type:"Bike",fuelType:"Petrol",year:2019,mileage:41000,status:"Renvms_db> db.vehicles.insertMany([{_id:"V002",regNo:"UP14CD5678",make:"Honda",model:"Activa",type:"Bike",fuelType:"Petrol",year:2019,mileage:41000,status:"Rented"},{_id:"V003",regNo:"DL02EF9012",make:"Tata",model:"NexonEV",type:"Car",fuelType:"Electric",year:2023,mileage:12000,status:"Available"},{_id:"V004",regNo:"HR26GH3456",make:"Ashok leyland",model:"Dost",type:"Truck",fuelType:"Diesel",year:2008,mileage:186000,status:"UnderService"},{_id:"V005",regNo:"DL03IJ7890",make:"Hyundai",model:"Creta",type:"Car",fuelType:"Diesel",year:2022,mileage:21000,status:"Rented"}])
+{
+  acknowledged: true,
+  insertedIds: { '0': 'V002', '1': 'V003', '2': 'V004', '3': 'V005' }
+}
+vms_db> db.vehicles.find()
+[
+  {
+    '0': {
+      _id: 'V001',
+      regNo: 'DL01AB1234',
+      make: 'Maruti',
+      model: 'Swift',
+      type: 'Car',
+      fuelType: 'Petrol',
+      year: 2021,
+      mileage: 32000,
+      status: 'Available'
+    },
+    _id: ObjectId('6b03b8435a9fbc34267f345c')
+  },
+  {
+    _id: 'V002',
+    regNo: 'UP14CD5678',
+    make: 'Honda',
+    model: 'Activa',
+    type: 'Bike',
+    fuelType: 'Petrol',
+    year: 2019,
+    mileage: 41000,
+    status: 'Rented'
+  },
+  {
+    _id: 'V003',
+    regNo: 'DL02EF9012',
+    make: 'Tata',
+    model: 'NexonEV',
+    type: 'Car',
+    fuelType: 'Electric',
+    year: 2023,
+    mileage: 12000,
+    status: 'Available'
+  },
+  {
+    _id: 'V004',
+    regNo: 'HR26GH3456',
+    make: 'Ashok leyland',
+    model: 'Dost',
+    type: 'Truck',
+    fuelType: 'Diesel',
+    year: 2008,
+    mileage: 186000,
+    status: 'UnderService'
+  },
+  {
+    _id: 'V005',
+    regNo: 'DL03IJ7890',
+    make: 'Hyundai',
+    model: 'Creta',
+    type: 'Car',
+    fuelType: 'Diesel',
+    year: 2022,
+    mileage: 21000,
+    status: 'Rented'
+  }
+]
+vms_db> db.vehicles.find({},make:1,model:1)
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:24)
+
+> 1 | db.vehicles.find({},make:1,model:1)
+    |                         ^
+  2 |
+
+vms_db> db.vehicles.find({},{make:1,model:1})
+[
+  { _id: ObjectId('6b03b8435a9fbc34267f345c') },
+  { _id: 'V002', make: 'Honda', model: 'Activa' },
+  { _id: 'V003', make: 'Tata', model: 'NexonEV' },
+  { _id: 'V004', make: 'Ashok leyland', model: 'Dost' },
+  { _id: 'V005', make: 'Hyundai', model: 'Creta' }
+]
+vms_db> db.vehicles.find({},{fuelType:"Diesel"})
+[
+  { _id: ObjectId('6b03b8435a9fbc34267f345c'), fuelType: 'Diesel' },
+  { _id: 'V002', fuelType: 'Diesel' },
+  { _id: 'V003', fuelType: 'Diesel' },
+  { _id: 'V004', fuelType: 'Diesel' },
+  { _id: 'V005', fuelType: 'Diesel' }
+]
+vms_db> db.vehicles.findOne({},{regNO:"DL03IJ7890"})
+{ _id: ObjectId('6b03b8435a9fbc34267f345c'), regNO: 'DL03IJ7890' }
+vms_db> db.vehicles.findOne({regN0:"DL033IJ7890"})
+null
+vms_db> db.vehicles.findOne({regN0:"DL03IJ7890"})
+null
+vms_db> db.vehicles.findOne({regNo:"DL03IJ7890"})
+{
+  _id: 'V005',
+  regNo: 'DL03IJ7890',
+  make: 'Hyundai',
+  model: 'Creta',
+  type: 'Car',
+  fuelType: 'Diesel',
+  year: 2022,
+  mileage: 21000,
+  status: 'Rented'
+}
+vms_db> db.vehicles.updateOne({_id:"V003"},$set:{status:"Rented"})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:39)
+
+> 1 | db.vehicles.updateOne({_id:"V003"},$set:{status:"Rented"})
+    |                                        ^
+  2 |
+
+vms_db> db.vehicles.updateOne({_id:"V003"},{$set:{status:"Rented"}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+vms_db> db.vehicles.find()
+[
+  {
+    '0': {
+      _id: 'V001',
+      regNo: 'DL01AB1234',
+      make: 'Maruti',
+      model: 'Swift',
+      type: 'Car',
+      fuelType: 'Petrol',
+      year: 2021,
+      mileage: 32000,
+      status: 'Available'
+    },
+    _id: ObjectId('6b03b8435a9fbc34267f345c')
+  },
+  {
+    _id: 'V002',
+    regNo: 'UP14CD5678',
+    make: 'Honda',
+    model: 'Activa',
+    type: 'Bike',
+    fuelType: 'Petrol',
+    year: 2019,
+    mileage: 41000,
+    status: 'Rented'
+  },
+  {
+    _id: 'V003',
+    regNo: 'DL02EF9012',
+    make: 'Tata',
+    model: 'NexonEV',
+    type: 'Car',
+    fuelType: 'Electric',
+    year: 2023,
+    mileage: 12000,
+    status: 'Rented'
+  },
+  {
+    _id: 'V004',
+    regNo: 'HR26GH3456',
+    make: 'Ashok leyland',
+    model: 'Dost',
+    type: 'Truck',
+    fuelType: 'Diesel',
+    year: 2008,
+    mileage: 186000,
+    status: 'UnderService'
+  },
+  {
+    _id: 'V005',
+    regNo: 'DL03IJ7890',
+    make: 'Hyundai',
+    model: 'Creta',
+    type: 'Car',
+    fuelType: 'Diesel',
+    year: 2022,
+    mileage: 21000,
+    status: 'Rented'
+  }
+]
+vms_db> db.vehicles.updateMany({status:"UnderService"},{$set:{status:"Available"}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+vms_db> db.vehicles.deleteOne({_id:"V002"})
+{ acknowledged: true, deletedCount: 1 }
+vms_db> db.vehicles.deleteMany({year:{$lte:2010}})
+{ acknowledged: true, deletedCount: 1 }
+vms_db> db.vehicles.find()
+[
+  {
+    '0': {
+      _id: 'V001',
+      regNo: 'DL01AB1234',
+      make: 'Maruti',
+      model: 'Swift',
+      type: 'Car',
+      fuelType: 'Petrol',
+      year: 2021,
+      mileage: 32000,
+      status: 'Available'
+    },
+    _id: ObjectId('6b03b8435a9fbc34267f345c')
+  },
+  {
+    _id: 'V003',
+    regNo: 'DL02EF9012',
+    make: 'Tata',
+    model: 'NexonEV',
+    type: 'Car',
+    fuelType: 'Electric',
+    year: 2023,
+    mileage: 12000,
+    status: 'Rented'
+  },
+  {
+    _id: 'V005',
+    regNo: 'DL03IJ7890',
+    make: 'Hyundai',
+    model: 'Creta',
+    type: 'Car',
+    fuelType: 'Diesel',
+    year: 2022,
+    mileage: 21000,
+    status: 'Rented'
+  }
+]
+vms_db> db.vehicles.find.sort({mileage:1})
+TypeError: db.vehicles.find.sort is not a function
+vms_db> db.vehicles.find().sort({mileage:1})
+[
+  {
+    '0': {
+      _id: 'V001',
+      regNo: 'DL01AB1234',
+      make: 'Maruti',
+      model: 'Swift',
+      type: 'Car',
+      fuelType: 'Petrol',
+      year: 2021,
+      mileage: 32000,
+      status: 'Available'
+    },
+    _id: ObjectId('6b03b8435a9fbc34267f345c')
+  },
+  {
+    _id: 'V003',
+    regNo: 'DL02EF9012',
+    make: 'Tata',
+    model: 'NexonEV',
+    type: 'Car',
+    fuelType: 'Electric',
+    year: 2023,
+    mileage: 12000,
+    status: 'Rented'
+  },
+  {
+    _id: 'V005',
+    regNo: 'DL03IJ7890',
+    make: 'Hyundai',
+    model: 'Creta',
+    type: 'Car',
+    fuelType: 'Diesel',
+    year: 2022,
+    mileage: 21000,
+    status: 'Rented'
+  }
+]
+vms_db> db.vehicles.find().sort({mileage:-1})
+[
+  {
+    _id: 'V005',
+    regNo: 'DL03IJ7890',
+    make: 'Hyundai',
+    model: 'Creta',
+    type: 'Car',
+    fuelType: 'Diesel',
+    year: 2022,
+    mileage: 21000,
+    status: 'Rented'
+  },
+  {
+    _id: 'V003',
+    regNo: 'DL02EF9012',
+    make: 'Tata',
+    model: 'NexonEV',
+    type: 'Car',
+    fuelType: 'Electric',
+    year: 2023,
+    mileage: 12000,
+    status: 'Rented'
+  },
+  {
+    '0': {
+      _id: 'V001',
+      regNo: 'DL01AB1234',
+      make: 'Maruti',
+      model: 'Swift',
+      type: 'Car',
+      fuelType: 'Petrol',
+      year: 2021,
+      mileage: 32000,
+      status: 'Available'
+    },
+    _id: ObjectId('6b03b8435a9fbc34267f345c')
+  }
+]
+vms_db> db.vehicles.find({make:"Tata"},{mileage:{$gte:10000}})
+MongoServerError[Location16020]: Expression $gte takes exactly 2 arguments. 1 were passed in.
+vms_db> db.vehicles.find({make:"Tata",mileage:{$gte:10000}})
+[
+  {
+    _id: 'V003',
+    regNo: 'DL02EF9012',
+    make: 'Tata',
+    model: 'NexonEV',
+    type: 'Car',
+    fuelType: 'Electric',
+    year: 2023,
+    mileage: 12000,
+    status: 'Rented'
+  }
+]
+vms_db>
