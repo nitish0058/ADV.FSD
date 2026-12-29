@@ -1,0 +1,200 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\n5571> mongosh
+Current Mongosh Log ID: 6b33ee5af609f9a36b102333
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.12.0
+Using MongoDB:          9.0.2
+Using Mongosh:          2.12.0
+mongosh 2.14.4 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-12-25T19:07:16.582+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> use StudentDB
+switched to db StudentDB
+StudentDB> show collections
+students
+StudentDB> db.students.insertMany([
+|     {
+|         name: "Nitish",
+|         age: 21,
+|         branch: "ECE",
+|         rollNo: 101
+|     },
+|     {
+|         name: "Rahul",
+|         age: 19,
+|         branch: "CSE",
+|         rollNo: 102
+|     },
+|     {
+|         name: "Aman",
+|         age: 22,
+|         branch: "ECE",
+|         rollNo: 103
+|     },
+|     {
+|         name: "Priya",
+|         age: 20,
+|         branch: "IT",
+|         rollNo: 104
+|     },
+|     {
+|         name: "Shivam",
+|         age: 23,
+|         branch: "CSE",
+|         rollNo: 105
+|     }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b33ee9bf609f9a36b102334'),
+    '1': ObjectId('6b33ee9bf609f9a36b102335'),
+    '2': ObjectId('6b33ee9bf609f9a36b102336'),
+    '3': ObjectId('6b33ee9bf609f9a36b102337'),
+    '4': ObjectId('6b33ee9bf609f9a36b102338')
+  }
+}
+StudentDB> db.students.find()
+[
+  {
+    _id: ObjectId('6b33ec32a6d6bd8a3c887858'),
+    name: 'Nitish',
+    rollNo: 101,
+    branch: 'ECE',
+    semester: 3
+  },
+  {
+    _id: ObjectId('6b33ee9bf609f9a36b102334'),
+    name: 'Nitish',
+    age: 21,
+    branch: 'ECE',
+    rollNo: 101
+  },
+  {
+    _id: ObjectId('6b33ee9bf609f9a36b102335'),
+    name: 'Rahul',
+    age: 19,
+    branch: 'CSE',
+    rollNo: 102
+  },
+  {
+    _id: ObjectId('6b33ee9bf609f9a36b102336'),
+    name: 'Aman',
+    age: 22,
+    branch: 'ECE',
+    rollNo: 103
+  },
+  {
+    _id: ObjectId('6b33ee9bf609f9a36b102337'),
+    name: 'Priya',
+    age: 20,
+    branch: 'IT',
+    rollNo: 104
+  },
+  {
+    _id: ObjectId('6b33ee9bf609f9a36b102338'),
+    name: 'Shivam',
+    age: 23,
+    branch: 'CSE',
+    rollNo: 105
+  }
+]
+StudentDB> db.students.find({age:{$gt:20}})
+[
+  {
+    _id: ObjectId('6b33ee9bf609f9a36b102334'),
+    name: 'Nitish',
+    age: 21,
+    branch: 'ECE',
+    rollNo: 101
+  },
+  {
+    _id: ObjectId('6b33ee9bf609f9a36b102336'),
+    name: 'Aman',
+    age: 22,
+    branch: 'ECE',
+    rollNo: 103
+  },
+  {
+    _id: ObjectId('6b33ee9bf609f9a36b102338'),
+    name: 'Shivam',
+    age: 23,
+    branch: 'CSE',
+    rollNo: 105
+  }
+]
+StudentDB> db.students.updateOne({name:"Nitish"},{$set:{age:22}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+StudentDB> db.students.find({name:"Nitish"})
+[
+  {
+    _id: ObjectId('6b33ec32a6d6bd8a3c887858'),
+    name: 'Nitish',
+    rollNo: 101,
+    branch: 'ECE',
+    semester: 3,
+    age: 22
+  },
+  {
+    _id: ObjectId('6b33ee9bf609f9a36b102334'),
+    name: 'Nitish',
+    age: 21,
+    branch: 'ECE',
+    rollNo: 101
+  }
+]
+StudentDB> db.students.deleteOne({name:"Rahul"})
+{ acknowledged: true, deletedCount: 1 }
+StudentDB> db.students.find()
+[
+  {
+    _id: ObjectId('6b33ec32a6d6bd8a3c887858'),
+    name: 'Nitish',
+    rollNo: 101,
+    branch: 'ECE',
+    semester: 3,
+    age: 22
+  },
+  {
+    _id: ObjectId('6b33ee9bf609f9a36b102334'),
+    name: 'Nitish',
+    age: 21,
+    branch: 'ECE',
+    rollNo: 101
+  },
+  {
+    _id: ObjectId('6b33ee9bf609f9a36b102336'),
+    name: 'Aman',
+    age: 22,
+    branch: 'ECE',
+    rollNo: 103
+  },
+  {
+    _id: ObjectId('6b33ee9bf609f9a36b102337'),
+    name: 'Priya',
+    age: 20,
+    branch: 'IT',
+    rollNo: 104
+  },
+  {
+    _id: ObjectId('6b33ee9bf609f9a36b102338'),
+    name: 'Shivam',
+    age: 23,
+    branch: 'CSE',
+    rollNo: 105
+  }
+]
+StudentDB>
