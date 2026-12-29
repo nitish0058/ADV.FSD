@@ -1,0 +1,46 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\n5571> mongosh
+Current Mongosh Log ID: 6b33eb67a6d6bd8a3c887857
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.12.0
+Using MongoDB:          9.0.2
+Using Mongosh:          2.12.0
+mongosh 2.14.4 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-12-25T19:07:16.582+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> use StudentDB
+switched to db StudentDB
+StudentDB> db.createCollection("students")
+{ ok: 1 }
+StudentDB> db.students.insertOne({name:"Nitish",rollNo:101,branch:"ECE",semester:3})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b33ec32a6d6bd8a3c887858')
+}
+StudentDB> db.students.find()
+[
+  {
+    _id: ObjectId('6b33ec32a6d6bd8a3c887858'),
+    name: 'Nitish',
+    rollNo: 101,
+    branch: 'ECE',
+    semester: 3
+  }
+]
+StudentDB> show dbs
+StudentDB  40.00 KiB
+admin      40.00 KiB
+college    80.00 KiB
+config     72.00 KiB
+local      80.00 KiB
+vms_db     72.00 KiB
+StudentDB> show collections
+students
+StudentDB>
